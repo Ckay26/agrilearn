@@ -1,0 +1,32 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# One-click deploy: https://render.com/deploy?repo=https://github.com/Ckay26/agrilearn
+services:
+  - type: web
+    name: agrilearn
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/config
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: SESSION_SECRET
+        generateValue: true
+      # Optional: fill these in on the Render dashboard to enable Google sign-in.
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+    # The free plan has no persistent disk, so the SQLite database is reset whenever
+    # the service restarts or redeploys. To keep data permanently, change `plan` to
+    # `starter` and uncomment the disk below.
+    # disk:
+    #   name: agrilearn-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    # ...and add this env var:
+    #   - key: DATABASE_FILE
+    #     value: /var/data/agrilearn.db

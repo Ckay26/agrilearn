@@ -73,7 +73,21 @@ public/              Frontend (index.html, styles.css, app.js)
 test/smoke.js        End-to-end API test
 ```
 
-## Deploying
+## Deploying (put the site online)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Ckay26/agrilearn)
+
+1. Click the button above and sign in to Render with your GitHub account.
+2. Confirm the settings Render reads from [`render.yaml`](render.yaml), then click **Deploy Blueprint**. You can leave the Google keys empty for now.
+3. After a few minutes your site is live at an address like `https://agrilearn.onrender.com`. Render shows the exact link on the service page.
+
+Every push to `main` redeploys the site automatically.
+
+**Free plan limits:** the site sleeps after 15 minutes without visitors, so the first visit after that takes about a minute to load. The free plan also has no permanent disk, so **accounts and progress are erased whenever the site restarts or redeploys**. To keep data, switch the service to the paid Starter plan with a disk (see the comments in `render.yaml`).
+
+**Google sign-in on the live site:** add the redirect URI `https://<your-site>.onrender.com/auth/google/callback` to your Google OAuth client, then set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` under the service's **Environment** tab on Render.
+
+### Other hosts
 
 - Set `NODE_ENV=production`, a strong `SESSION_SECRET` and the public `BASE_URL`, and serve over HTTPS. Cookies are marked `secure` in production.
 - Keep `data/` on persistent storage, because it holds the database.

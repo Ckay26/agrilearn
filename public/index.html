@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgriLearn — Online Agriculture Courses</title>
+  <meta name="description" content="Learn soil science, crop production, irrigation, pest management and livestock care online. Track progress, take graded exams and earn certificates." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#/" class="brand"><span class="brand-mark">🌾</span> AgriLearn</a>
+      <nav class="nav-links">
+        <a href="#/courses" data-nav="courses">Explore courses</a>
+        <a href="#/dashboard" data-nav="dashboard" class="auth-only">My learning</a>
+      </nav>
+      <div class="nav-user" id="nav-user"></div>
+    </div>
+  </header>
+  <main id="app" tabindex="-1"></main>
+  <footer class="footer">
+    <div>🌾 AgriLearn · Growing the next generation of farmers</div>
+    <div class="muted">Course content is educational; always follow local extension and veterinary advice.</div>
+  </footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
